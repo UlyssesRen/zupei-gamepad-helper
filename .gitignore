@@ -1,0 +1,10 @@
+# 临时文件 / 编辑器
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+*.crx
+*.pem
+node_modules/
+.vscode/
+.idea/

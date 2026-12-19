@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "组胚练习 · 手柄助手",
+  "version": "1.6.0",
+  "description": "让 STEM 形态学系统章节练习支持手柄：可自由改键的按钮映射、切片缩放/拖动/标注、新手指引。",
+  "minimum_chrome_version": "111",
+  "permissions": ["scripting", "storage"],
+  "host_permissions": ["https://*.humanyun.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "组胚练习 · 手柄助手：打开按键设置与新手指引"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.humanyun.com/*"],
+      "js": ["page.js"],
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://*.humanyun.com/*"],
+      "js": ["shared.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
